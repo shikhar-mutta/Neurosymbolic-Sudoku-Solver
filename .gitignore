@@ -1,9 +1,13 @@
 __pycache__/
 *.pyc
+# LaTeX build files
 *.aux
 *.log
 *.toc
 *.out
+*.fls
+*.fdb_latexmk
+*.gz
 
 .venv/
 data/

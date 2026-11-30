@@ -1,18 +1,21 @@
-\contentsline {section}{\numberline {1}Abstract}{1}{section.1}%
-\contentsline {section}{\numberline {2}Problem Statement and Goals}{1}{section.2}%
-\contentsline {section}{\numberline {3}System Architecture}{1}{section.3}%
-\contentsline {section}{\numberline {4}Methodology}{2}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Input format}{2}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Symbolic module: SAT encoding}{2}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}CDCL solver}{3}{subsection.4.3}%
-\contentsline {subsection}{\numberline {4.4}Neural module}{3}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Neural--symbolic interface}{3}{subsection.4.5}%
-\contentsline {section}{\numberline {5}Experimental Results}{3}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Quality of the neural proposals}{4}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Effect on the SAT search}{4}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}Explaining unsatisfied conditions}{5}{subsection.5.3}%
-\contentsline {subsection}{\numberline {5.4}Why not neural only?}{5}{subsection.5.4}%
-\contentsline {subsection}{\numberline {5.5}Solver benchmarks and ablations}{5}{subsection.5.5}%
-\contentsline {section}{\numberline {6}Conclusions}{6}{section.6}%
-\contentsline {section}{\numberline {7}How to Run}{6}{section.7}%
-\contentsline {section}{\numberline {8}Individual Contributions}{7}{section.8}%
+\contentsline {section}{Abstract}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Problem, goals and course coverage}{1}{section.1}%
+\contentsline {section}{\numberline {2}Knowledge representation: facts and constraints}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}First-order theory and grounding}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Three encodings}{1}{subsection.2.2}%
+\contentsline {section}{\numberline {3}Methodology}{2}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Symbolic engine}{2}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Neural module}{2}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Learning from the rules: fuzzy-logic loss}{2}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Neural--symbolic interface}{2}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Diagnosis of wrong clues}{3}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Certificates and explanations}{3}{subsection.3.6}%
+\contentsline {section}{\numberline {4}Data, setup and parameter search}{3}{section.4}%
+\contentsline {section}{\numberline {5}Results on test puzzles}{3}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Neural module}{3}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Effect on the search}{4}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Solver ablations and off-the-shelf solvers}{4}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Diagnosis of wrong clues}{4}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Limitations and conclusions}{5}{section.6}%
+\contentsline {section}{Running the project}{5}{section.6}%
+\contentsline {section}{References}{5}{lstnumber.-1.6}%
