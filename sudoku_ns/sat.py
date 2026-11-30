@@ -47,7 +47,8 @@ class Stats:
 class CDCLSolver:
     def __init__(self, n_vars: int = 0, *, use_vsids: bool = True,
                  use_restarts: bool = True, restart_base: int = 64,
-                 var_decay: float = 0.95, seed: int | None = None):
+                 var_decay: float = 0.95, seed: int | None = None,
+                 learning: bool = True):
         self.n = 0
         self.clauses: list[list[int]] = []
         self.watches: list[list[int]] = [[], []]
@@ -64,7 +65,10 @@ class CDCLSolver:
         self.heap: list[tuple[float, int]] = []
         self.ok = True
         self.use_vsids = use_vsids
-        self.use_restarts = use_restarts
+        # learning=False emulates DPLL: no conflict analysis, chronological backtracking
+        self.learning = learning
+        self.use_restarts = use_restarts and learning
+        self.proof: list[list[int]] | None = None   # set to [] to log learned clauses
         self.restart_base = restart_base
         self.rng = random.Random(seed)
         self.stats = Stats()
@@ -314,7 +318,14 @@ class CDCLSolver:
                 if self.decision_level() == 0:
                     self.ok = False
                     return False
-                learnt, bt = self._analyze(confl)
+                if self.learning:
+                    learnt, bt = self._analyze(confl)
+                else:                          # flip the last decision, keep the earlier ones
+                    ds = [self.trail[i] for i in self.trail_lim if i < len(self.trail)]
+                    learnt = [-l for l in reversed(ds)]
+                    bt = self.decision_level() - 1
+                if self.proof is not None:
+                    self.proof.append(list(learnt))
                 if self.hook is not None:      # trail is still intact here
                     self.hook.on_conflict(self, confl, learnt, bt)
                 self._cancel_until(bt)

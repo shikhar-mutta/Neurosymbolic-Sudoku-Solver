@@ -21,6 +21,30 @@ def _units():
     return _units_fn()
 
 
+def sequential_clauses() -> tuple[list[list[int]], int]:
+    """Same rules with the sequential-counter (Tseitin-style auxiliary variable) 'at most one'
+    instead of the pairwise one.  Returns (clauses, number of variables)."""
+    cl: list[list[int]] = []
+    n = 729
+
+    def amo(lits):
+        nonlocal n
+        aux = list(range(n + 1, n + len(lits)))       # aux[i] <- some of lits[0..i] is true
+        n += len(aux)
+        for i, a in enumerate(aux):
+            cl.append([-lits[i], a])
+            cl.append([-a, -lits[i + 1]])
+            if i:
+                cl.append([-aux[i - 1], a])
+
+    groups = [[var(r, c, d) for d in range(1, 10)] for r in range(9) for c in range(9)]
+    groups += [[var(r, c, d) for r, c in u] for u in _units() for d in range(1, 10)]
+    for g in groups:
+        cl.append(list(g))
+        amo(g)
+    return cl, n
+
+
 def base_clauses(extended: bool = True) -> list[list[int]]:
     """CNF of the Sudoku rules. ``extended`` adds the redundant 'every digit appears in
     every unit' clauses, which strengthen unit propagation (hidden singles)."""

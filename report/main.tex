@@ -1,292 +1,374 @@
-\documentclass[12pt,a4paper]{article}
-
-% Encoding (must be before other packages)
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-
-% Layout
-\usepackage[margin=2.5cm, headheight=15pt]{geometry}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{longtable}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{xcolor}
-\usepackage{hyperref}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
-\usepackage{parskip}
-\usepackage[protrusion=true,expansion=false]{microtype}
-\usepackage{listings}
-\usepackage{caption}
+\usepackage{lmodern}
+\usepackage[margin=2cm,headheight=14pt]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,enumitem,titlesec,fancyhdr,parskip,caption,listings}
 \usepackage{amsmath,amssymb}
-\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks,pdftitle={Neurosymbolic Sudoku Solver -- AID 851},pdfauthor={Shikhar Mutta (MT2025114)}]{hyperref}
 
-% Colors
 \definecolor{iiitbblue}{RGB}{0,62,126}
 \definecolor{lightgray}{RGB}{245,245,245}
 \definecolor{darkgray}{RGB}{80,80,80}
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-
-% Hyperref — no colored text, no visible borders, no anchor dots
-\hypersetup{
-    colorlinks=false,
-    pdfborder={0 0 0},
-    pdftitle={Neurosymbolic Sudoku Solver -- AID 851},
-    pdfauthor={Shikhar (MT2025114)}
-}
-
-% Section formatting
-\titleformat{\section}{\large\bfseries\color{iiitbblue}}{\thesection.}{0.6em}{}[\titlerule]
-\titleformat{\subsection}{\normalsize\bfseries\color{darkgray}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}{\normalsize\itshape}{\thesubsubsection}{0.6em}{}
-
-% Header / Footer
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\small\color{darkgray} AID 851 Machine Reasoning -- Neurosymbolic Sudoku}
-\rhead{\small\color{darkgray} Shikhar | MT2025114}
+\titleformat{\section}{\large\bfseries\color{iiitbblue}}{\thesection.}{0.5em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\captionsetup{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{3pt plus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small AID 851 Machine Reasoning -- Neurosymbolic Sudoku}
+\rhead{\small Shikhar Mutta | MT2025114}
 \cfoot{\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{lightgray},frame=single,breaklines=true,
+  columns=fullflexible,keepspaces=true}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist{nosep,leftmargin=1.5em}
 
-% Listings style
-\lstset{
-  backgroundcolor=\color{lightgray},
-  basicstyle=\ttfamily\small,
-  keywordstyle=\color{iiitbblue}\bfseries,
-  commentstyle=\color{codegreen},
-  stringstyle=\color{codepurple},
-  breaklines=true,
-  frame=single,
-  rulecolor=\color{darkgray},
-  captionpos=b
-}
-
-% Column types
-\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
-\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
-
-%==============================================================================
 \begin{document}
+%------------------------------------------------------------------------------
+% Title Page
+%------------------------------------------------------------------------------
 \begin{titlepage}
 \begin{center}
+
 \vspace*{1.5cm}
+
+% Institution header
 {\large\bfseries International Institute of Information Technology Bangalore}\\[0.5em]
 {\normalsize AID 851 -- Machine Reasoning}\\[0.2em]
 {\small M.Tech 2025\,--\,2027 \textbar\ Semester III}\\[1.5em]
+
 {\color{darkgray}\rule{\linewidth}{0.6pt}}\\[2.5em]
-{\LARGE\bfseries Neurosymbolic Sudoku Solver}\\[0.7em]
-{\large\itshape Diagonal Sudoku: a neural network proposes, a CDCL SAT solver verifies and repairs}\\[2em]
-{\color{darkgray}\rule{0.44\linewidth}{0.4pt}}\enspace{\color{iiitbblue}$\bullet$}\enspace{\color{darkgray}\rule{0.44\linewidth}{0.4pt}}\\[3em]
-{\normalsize\bfseries Shikhar (MT2025114)}\\[1.2em]
-{\normalsize Project Report -- 18 November 2026}\\
+
+% Main title
+{\LARGE\bfseries Machine Reasoning Project Report}\\[0.7em]
+{\large\itshape Neurosymbolic Sudoku Solver}\\[2em]
+
+% Decorative separator with dot
+{\color{darkgray}\rule{0.44\linewidth}{0.4pt}}\enspace
+{\color{iiitbblue}$\bullet$}\enspace
+{\color{darkgray}\rule{0.44\linewidth}{0.4pt}}\\[3em]
+
+% Student info
+{\normalsize\bfseries Shikhar Mutta (MT2025114)}\\[0.6em]
+{\normalsize shikhar.mutta@iiitb.ac.in}\\[0.6em]
+{\normalsize \href{https://github.com/shikhar-mutta/Neurosymbolic-Sudoku-Solver}{\texttt{Github Link}}}\\[0.6em]
+{\normalsize Individual project}\\[0.6em]
+{\normalsize 30 November 2026}\\
+
 \vfill
+
+% IIITB Logo
 \includegraphics[width=4cm]{IIITB_logo.png}
+
 \vspace{3cm}
+
 \end{center}
 \end{titlepage}
 \pagenumbering{roman}
+\setcounter{page}{2}
 \tableofcontents
 \newpage
 \pagenumbering{arabic}
 
-\section{Abstract}
-I built a solver for \textbf{Diagonal Sudoku} (X-Sudoku: besides rows, columns and $3\times3$ boxes, both main
-diagonals must contain each digit $1$--$9$ exactly once) that combines a \textbf{neural} module with a
-\textbf{symbolic} one. The symbolic module is a CDCL SAT solver written from scratch (two-watched-literal propagation,
-first-UIP learning, VSIDS, restarts, assumptions and UNSAT cores) working on a CNF encoding of the rules. The neural module
-is an MLP that reads a puzzle together with symbolic candidate masks and predicts a probability for every digit in every empty cell.
-The two are coupled in two ways: (i) the probabilities \emph{guide} the SAT search (initial branching order and polarity), and
-(ii) the most confident predictions are passed to the solver as \emph{hints} (assumptions); if hints contradict the rules, the solver
-returns an \emph{UNSAT core}, the offending hints are dropped, and search resumes (core-guided repair of the network's output).
-Correctness never depends on the network: every returned solution is a model of the CNF, and uniqueness is checked symbolically.
-Puzzles are read from a text file in a single strict format (\texttt{board = [[6, \_, \_, \dots], \dots]} with \texttt{\_} for blanks).
-On $60$ random minimal puzzles the neural guidance reduces the worst-case number of conflicts from $158$ to $107$ and the mean from $22.5$ to $20.9$
-(a modest gain, reported with its limits), while the network on its own produces \emph{no} valid grid. Compared with classical
-backtracking (MRV), CDCL needs about $600\times$ fewer search steps on minimal puzzles ($13$ conflicts vs.\ $7{,}763$ nodes).
+\addcontentsline{toc}{section}{Abstract}
+\begin{abstract}\noindent
+This project solves Diagonal Sudoku by combining a small constraint-graph neural network (14{,}849 weights) with a
+conflict-driven clause-learning (CDCL) SAT solver written from scratch. The network only \emph{proposes}: its probabilities
+order the search and supply hints that the solver may reject through unsatisfiable cores, so a returned solution never depends
+on the network being right. When the clues themselves contradict each other, Reiter's consistency-based diagnosis finds which
+clues are probably wrong. On 393 hard test puzzles (at most 24 clues) the network cuts mean solver conflicts from 15.7 to 12.6
+(paired difference 3.1, 95\% interval 1.4--4.9). It does \emph{not} make solving faster, because running the network costs more
+time than it saves. All 100 tested uniqueness proofs were verified by an independent checker, and with one detectable wrong clue the
+correct diagnosis was always among those listed.
+\end{abstract}
 
-\section{Problem Statement and Goals}
-The AID~851 project list suggests ``Sudoku solver -- use neurosymbolic reasoning''. This stand-alone (individual) project uses the \textbf{diagonal (X) variant}, which adds two constraints
-to standard Sudoku (the classic rules are available with a flag). Goals:
-\begin{enumerate}[nosep]
-  \item Implement the symbolic engine ourselves: propositional encoding + CDCL with learning, VSIDS, restarts, assumptions and unsat cores.
-  \item Add a neural component and a principled neural--symbolic interface whose output is always \emph{verified} by logic.
-  \item Take puzzles from a plain text file in one strict, human-friendly format.
-  \item Evaluate against baselines (CSP backtracking, plain CDCL, neural-only) with ablations, reporting negative results honestly.
+\section{Problem, goals and course coverage}
+The course project list suggests ``Sudoku solver -- use neurosymbolic reasoning''. I use \textbf{Diagonal (X) Sudoku}: each
+digit 1--9 appears exactly once in every row, column, $3\times3$ box and in both main diagonals. Classic rules are available by a flag.
+The goals were:
+\begin{enumerate}
+\item state the puzzle as a logical theory and solve it with my own CDCL solver;
+\item add a learned component whose mistakes can slow the solver down but cannot make an answer wrong;
+\item handle input that is \emph{inconsistent} (a mistyped clue) by explaining and diagnosing it, not just answering ``unsatisfiable'';
+\item compare against baselines and off-the-shelf SAT/SMT solvers, choosing parameters on data separate from the test data.
 \end{enumerate}
-\textbf{Constraints.} No GPU or deep-learning framework was available, so the network is a scikit-learn MLP; training data are generated by my own
-puzzle generator (random puzzles with unique solutions); the neural net is small, so its predictions are weak on hard puzzles.
+\noindent What goes beyond a standard SAT-based Sudoku solver is the combination of (a) a network whose message graph \emph{is} the clause
+structure of the encoding, (b) core-guided rejection of its hints, and (c) diagnosis of wrong clues with logical and neural ranking.
+Each ingredient builds on known work~\cite{palm,xu,reiter}; the contribution is their integration and measurement.
 
-\section{System Architecture}
-\begin{center}\small
-\fbox{\texttt{board = [[...]]} text file} $\rightarrow$ \fbox{strict parser (81 cells)}\\[4pt]
-$\Downarrow$\\[4pt]
-\fbox{symbolic candidate masks} $\rightarrow$ \fbox{\textbf{neural}: MLP $\Rightarrow P\in\mathbb{R}^{81\times9}$}\\[4pt]
-$\Downarrow$ \quad (guidance + hints)\\[4pt]
-\fbox{\textbf{symbolic}: CNF + CDCL under assumptions} $\leftrightarrow$ \fbox{core-guided hint repair}\\[4pt]
-$\Downarrow$\\[4pt]
-\fbox{verified solution + uniqueness check}
-\end{center}
-
-\begin{table}[htbp]\centering\small
-\begin{tabular}{@{}L{5.2cm}L{9.5cm}@{}}\toprule
-Module & Responsibility\\\midrule
-\texttt{sudoku\_ns/sat.py} & CDCL solver: 2-watched literals, 1-UIP learning, VSIDS, Luby restarts, assumptions, cores, guidance hook\\
-\texttt{sudoku\_ns/encoding.py}, \texttt{config.py} & CNF encoding (729 variables); rule variant (diagonal / standard)\\
-\texttt{sudoku\_ns/csp.py} & Baseline bit-mask MRV backtracking; solution counting\\
-\texttt{sudoku\_ns/generator.py} & Random puzzles with unique solutions; symmetries; strict input parser\\
-\texttt{sudoku\_ns/neural.py} & Neural module: features, MLP, training\\
-\texttt{sudoku\_ns/neurosym.py} & Neural--symbolic interface: guidance, hints, core-guided repair\\
-\texttt{sudoku\_ns/explain.py} & Plain-language explanation of conflicts (unsatisfied conditions)\\
-\texttt{main.py}; \texttt{tests/}; \texttt{experiments/} & CLI, unit tests, experiment scripts that regenerate every result\\\bottomrule
-\end{tabular}
-\caption{Project structure.}
+\begin{table}[ht]\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lY@{\hskip 1.5em}lY@{}}\toprule
+Lec. & Topic: use in this project & Lec. & Topic: use in this project\\\midrule
+1 & Propositional logic: encoding, clues as assumables & 5--6 & First-order logic, Herbrand: grounded axioms\\
+2 & CNF, Tseitin, DIMACS: encodings and export & 7--8 & SMT: Z3 model; unit propagation as forward chaining\\
+3 & Resolution: learned clauses, proof checking & 9 & Model-based reasoning: diagnosis and ranking\\
+4 & DPLL, CDCL: own solver, DPLL ablation & 10 & Fuzzy logic: t-norm training loss\\\bottomrule
+\end{tabularx}
+\caption{Course topics and their use.}
 \end{table}
+
+\section{Knowledge representation: facts and constraints}
+\subsection{First-order theory and grounding}
+The sorts are \emph{Cell} (81), \emph{Digit} (9) and \emph{Unit} (29: 9 rows, 9 columns, 9 boxes, 2 diagonals). The predicate
+$H(c,d)$ means ``cell $c$ holds digit $d$''; membership $c\in u$ is fixed background knowledge. The rules are four sentences:
+\begin{align*}
+A_1&:\ \forall c\,\exists d\; H(c,d) & A_2&:\ \forall c\,\forall d_1\neq d_2\; \lnot H(c,d_1)\lor\lnot H(c,d_2)\\
+A_3&:\ \forall u\,\forall d\,\exists c\in u\; H(c,d) & A_4&:\ \forall u\,\forall d\,\forall c_1\neq c_2\in u\; \lnot H(c_1,d)\lor\lnot H(c_2,d)
+\end{align*}
+Skolemising $A_1$ would introduce a function $f:\text{Cell}\to\text{Digit}$, which is exactly the solution being sought. All
+domains are finite and the rules have no function symbols, so the Herbrand universe is finite: expanding $\forall$ into conjunctions
+and $\exists$ into disjunctions gives an equivalent propositional CNF with 729 variables (\texttt{fol.py}; a unit test checks that the
+grounding equals the hand-written encoding). The \textbf{facts} of a puzzle are its given clues. They are passed to the solver as
+\emph{assumptions}, not as permanent clauses, so that a failure can be traced back to the clues responsible.
+
+\subsection{Three encodings}
+$A_3$ is logically redundant given $A_1,A_2,A_4$, but it strengthens unit propagation. The \emph{extended} encoding keeps all four
+groups (12{,}654 clauses), the \emph{minimal} one drops $A_3$ (12{,}393), and the \emph{sequential counter}~\cite{sinz} replaces
+pairwise ``at most one'' by auxiliary variables (3{,}465 variables, 8{,}208 clauses).
+
+\noindent\textbf{Input} is a text file holding \texttt{board = [[7,\_,\_,\dots], \dots]} (\texttt{\_} = blank), with an optional
+\texttt{\# variant: standard|diagonal} line.
 
 \section{Methodology}
-\subsection{Input format}
-The only accepted input is a text file containing a Python-style list (lines starting with \texttt{\#} are comments):
-\begin{lstlisting}
-# variant: diagonal      (optional comment line: diagonal | standard)
-board = [
-    [6, _, _, _, 9, 8, _, _, 4],
-    [_, 1, _, _, _, _, 8, _, 9],
-    ...                          (9 rows of 9 entries)
-]
-\end{lstlisting}
-Entries are digits $1$--$9$ or \texttt{\_} (blank). \texttt{0}, \texttt{.}, 81-character strings and other layouts are rejected with an error message.
-\texttt{python main.py} with no arguments solves the file \texttt{standard\_classic.txt} in \texttt{examples/inputs/}; its \texttt{\# variant: standard} line selects the classic rules
-(the program default is diagonal rules, and \texttt{--variant} overrides the file).
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\small,node distance=7mm and 9mm,
+  b/.style={draw=iiitbblue,rounded corners,align=center,minimum height=10mm,inner sep=4pt},
+  a/.style={-{Stealth},thick}]
+\node[b] (in) {puzzle\\(clues)};
+\node[b,right=7mm of in] (nn) {neural module\\GNN: $P_{c,d}$};
+\node[b,right=24mm of nn] (sat) {symbolic module\\CDCL on CNF};
+\node[b,right=12mm of sat] (out) {solution +\\uniqueness proof};
+\node[b,below=of sat] (diag) {diagnosis: conflict sets\\$\to$ hitting sets $\to$ ranking};
+\draw[a] (in)--(nn);
+\draw[a] (nn)--node[above,font=\scriptsize]{order, hints} (sat);
+\draw[a] (sat) to[bend right=30] node[above,font=\scriptsize]{core: reject hints} (nn);
+\draw[a] (sat)--node[above,font=\scriptsize]{SAT} (out);
+\draw[a] (sat)--node[right,font=\scriptsize]{UNSAT} (diag);
+\draw[a,dashed] (nn) |- node[near end,above,font=\scriptsize]{plausibility} (diag);
+\end{tikzpicture}
+\caption{Workflow. Logic has the final word on every answer.}
+\end{figure}
 
-\subsection{Symbolic module: SAT encoding}
-Variable $x_{r,c,d}$ is true iff cell $(r,c)$ holds digit $d$ ($729$ variables, DIMACS id $81r+9c+d$).
-Clauses: (i) every cell has at least one digit, (ii) at most one digit per cell,
-(iii) for each of the 29 units (9 rows, 9 columns, 9 boxes and the 2 diagonals) and digit $d$: $d$ occurs at most once, and
-(iv) \emph{redundant} clauses stating $d$ occurs at least once in the unit. Clues are not unit clauses but \emph{assumptions}, so one solver instance
-can be queried repeatedly. Section~\ref{sec:solver} shows the redundant clauses (iv) cut conflicts by $10\times$. Diagonal versus standard rules differ only in the list of units
-(\texttt{sudoku\_ns/config.py}).
-
-\subsection{CDCL solver}
-The solver follows MiniSat: unit propagation with two watched literals; on a conflict, first-UIP analysis produces a learned clause and a non-chronological
-backjump; VSIDS with decay, phase saving and Luby restarts. For assumptions it implements \texttt{analyzeFinal}: if the assumptions are contradictory it returns the
-subset responsible, the \emph{UNSAT core}. Uniqueness of the solution is tested with a selector literal $s$ and a blocking clause $(\neg s\vee\bigvee_{x\in M}\neg x)$
-over the true variables $M$ of the found model; UNSAT under $s$ means the solution is unique. A method \texttt{set\_guidance} lets an external model set initial polarities and VSIDS activities.
+\subsection{Symbolic engine}
+The solver (\texttt{sat.py}) has two-watched-literal unit propagation, first-UIP conflict analysis with non-chronological
+backjumping, VSIDS branching, phase saving, Luby restarts~\cite{chaff,minisat}, solving under assumptions, extraction of an
+unsatisfiable \emph{core}, and a switch that turns learning off to emulate DPLL. Uniqueness is tested by adding a clause that blocks
+the found solution and checking for unsatisfiability.
 
 \subsection{Neural module}
-\textbf{Features.} For a puzzle: the one-hot encoding of the $81$ cells ($81\times10$) \emph{and} the symbolic candidate mask ($81\times9$: digits not yet used by any peer in the row,
-column, box or diagonals), so symbolic elimination is itself an input of the network.
-\textbf{Model.} MLP regressor with two hidden layers of $768$ units predicting a one-hot of the solution ($81\times9$); outputs are clipped, multiplied by the candidate mask and normalised per cell,
-giving $P_{i,d}$.
-\textbf{Training data.} $1500$ random diagonal puzzles with unique solutions ($22$--$34$ clues), each expanded with $16$ diagonal-preserving symmetries
-(digit relabelling, rotations, mirror): $24{,}000$ samples. Test puzzles are drawn from different seeds.
+The network has one node for each of the 729 propositions $H(c,d)$. Messages pass only between propositions that share a clause:
+the same digit in cells of a common row, column, box or diagonal, and different digits of the same cell. With node state
+$h_{c,d}\in\mathbb{R}^{32}$ and input $x_{c,d}$ (is this the given digit; is the cell filled; is $d$ still a candidate), one step is
+\[
+h'_{c,d}=\mathrm{LayerNorm}\Big(h_{c,d}+\mathrm{MLP}\big[h_{c,d},\,m^{\text{row}},\,m^{\text{col}},\,m^{\text{box}},\,m^{\text{diag}},\,\overline{h_{c,\cdot}},\,x_{c,d}\big]\Big),
+\]
+where each $m$ is the scaled sum of the same digit's states over the peers of that type. A softmax over the candidate digits gives
+$P_{c,d}$. This is close to recurrent relational networks~\cite{palm}. Because weights are shared over cells and digits,
+relabelling the digits permutes the output in the same way, the same weights run on classic Sudoku (the diagonal messages are
+simply zero), and the number of steps $T$ can be changed after training.
+
+\subsection{Learning from the rules: fuzzy-logic loss}\label{sec:fuzzy}
+Every rule clause can be evaluated on the predicted probabilities with a fuzzy t-conorm, and its falsity penalised. For an
+``at least one'' clause over probabilities $p_i$ and a ``not both'' clause over $a,b$:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+Semantics & falsity of $\bigvee_i p_i$ & falsity of $\lnot a\lor\lnot b$\\\midrule
+Product (as semantic-style log loss~\cite{xu}) & $-\log\big(1-\prod_i(1-p_i)\big)$ & $-\log(1-ab)$\\
+\L ukasiewicz & $1-\min(1,\sum_i p_i)$ & $\max(0,a+b-1)$\\
+G\"odel (max/min) & $1-\max_i p_i$ & $\min(a,b)$\\\bottomrule
+\end{tabular}
+\end{center}
+This loss needs no solved puzzles. I compare it alone, added to cross-entropy with weight $\lambda$, and cross-entropy alone.
 
 \subsection{Neural--symbolic interface}
-The network is treated as an unreliable \emph{proposer}. Four solver modes are compared:
-\begin{description}[nosep]
-  \item[plain] CDCL alone (baseline).
-  \item[guided] $P$ sets CDCL's initial branching: activity of $x_{i,d}$ is $P_{i,d}$ and its polarity is true for the arg-max digit of each cell.
-  \item[hints] The cells whose top prediction has confidence $\ge\tau$ ($\tau=0.9$) are assumed as hints. If the solver answers UNSAT, the core contains the hints that
-        cannot all hold together with the givens; those hints are \textbf{dropped} and the solver is called again (core-guided repair). When no hint remains in the core, the
-        givens themselves are contradictory and UNSAT is reported.
-  \item[both] hints and guidance.
-\end{description}
-Soundness: a model found under hints satisfies the givens and all rules, hence it \emph{is} the solution (uniqueness is checked separately); guidance only changes the search order.
-The network can therefore speed the solver up but can never make an answer wrong.
+\textbf{Guided:} initial VSIDS activity of $H(c,d)$ is $s\cdot P_{c,d}$ and the initial polarity is true for the most probable
+digit. \textbf{Hints:} predictions with confidence at least $\tau$ are added as assumptions. If the solver answers UNSAT, the core
+names assumptions that cannot all hold; the hints in it are dropped and the solver is called again. If the core contains no hint,
+the clues themselves are contradictory. \textbf{Both} combines the two. In every mode, including \emph{plain}, candidates ruled
+out directly by a clue are first removed with bit masks; the ablations of Section~5.3 and diagnosis omit this step, so that cores
+name the clues. \emph{Soundness:} a model found with hints still satisfies
+all rules and clues, and hints are removed before UNSAT is ever reported. Guidance changes only the search order.
 
-\section{Experimental Results}
-All numbers come from \texttt{experiments/run\_experiments.py} (fixed seeds; $60$ puzzles per set; results in \texttt{results/results.json}). ``Medium'' puzzles have $30$ clues, ``hard'' puzzles
-are minimal (no clue can be removed; about $19$--$24$ clues).
+\subsection{Diagnosis of wrong clues}
+Following Reiter~\cite{reiter}, the rules are the system description and each clue is an assumable ``this clue was copied
+correctly''. A \emph{conflict set} is a set of clues that cannot all be correct: an unsatisfiable core, shrunk to a minimal one by
+deleting one clue at a time. A \emph{diagnosis} is a minimal set of clues whose removal restores consistency, that is, a minimal
+hitting set of the conflict sets. A breadth-first hitting-set tree lists all diagnoses of at most two clues. Several usually
+exist, so they are ranked by: fewer clues (\emph{cardinality}); then whether the remaining puzzle has one solution
+(\emph{unique}); and/or how improbable the network finds the removed digits, $-\log P$ averaged over them (\emph{neural}, an
+abductive plausibility score). \emph{Full} applies uniqueness first and the neural score second.
 
-\subsection{Quality of the neural proposals}
-\begin{table}[htbp]\centering\footnotesize
-\begin{tabular}{@{}lcccccc@{}}\toprule
- & Blank acc.\ & Valid grids & \multicolumn{4}{c}{precision (coverage), confidence $\ge$}\\
- & & & 0.5 & 0.7 & 0.9 & 0.95\\\midrule
-Medium (30 clues) & 41.9\% & 0\% & 52\% (50\%) & 67\% (15\%) & 83\% (8\%) & 87\% (7\%)\\
-Hard (minimal) & 27.7\% & 0\% & 38\% (17\%) & 51\% (3\%) & 69\% (1\%) & 77\% (0.7\%)\\\bottomrule
+\subsection{Certificates and explanations}
+Each clause learned by CDCL follows by resolution and can be checked by \emph{reverse unit propagation}~\cite{goldberg}: assume all
+its literals false and propagate. A separate checker (\texttt{proof.py}), sharing no code with the solver's propagation, verifies
+the whole proof that ``rules $+$ clues $+$ not this solution'' is unsatisfiable. For people, \texttt{-{}-explain} prints the violated
+condition at a conflict (for example ``digit 3 has no place left in box 2''), the chain of forced steps that led there, and the
+learned rule.
+
+\section{Data, setup and parameter search}
+Puzzles with unique solutions were generated with MiniSat through PySAT (my pure-Python solver was too slow for bulk generation;
+all reported solving uses my solver unless named otherwise). About 35\% are minimal, the rest have 24--40 clues. The training (20{,}000),
+validation (400) and test (1{,}000) sets use disjoint random seeds. ``Hard'' below means test puzzles with at most 24 clues (393) and
+``medium'' 28--32 clues (173). All parameters were chosen on validation puzzles. Experiments ran on an 8-core CPU without a GPU.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcc@{\hskip 2em}lcc@{}}\toprule
+Network setting & blank acc. & solved & Network setting & blank acc. & solved\\\midrule
+base ($h{=}24$, $T{=}12$) & 77.6 & 45.2 & cross-entropy only & 77.6 & 45.2\\
+hidden 16 / 32 & 77.2 / 77.8 & 44.0 / 45.5 & hybrid, $\lambda=0.01$ / 1.0 & 77.4 / 77.3 & 45.8 / 45.2\\
+steps 6 / 18 & 71.5 / \textbf{79.5} & 20.0 / \textbf{54.0} & fuzzy only, product & 67.9 & 32.5\\
+learning rate 0.001 / 0.008 & 75.7 / 77.6 & 37.2 / 46.0 & fuzzy only, \L ukasiewicz & 73.6 & 36.2\\
+ & & & fuzzy only, G\"odel & 64.9 & 23.5\\\bottomrule
 \end{tabular}
-\caption{Top-1 accuracy on blank cells, rate of fully valid predicted grids, and precision/coverage as a function of the confidence threshold.}
+\caption{One-factor-at-a-time search (validation, \%, 1{,}000 iterations). Base: learning rate 0.003, hybrid loss, product t-norm, $\lambda=0.1$.
+``Solved'' means the network alone fills the whole grid correctly.}\label{tab:tune}
 \end{table}
-\begin{figure}[htbp]\centering\includegraphics[width=0.85\linewidth]{figures/neural_precision.pdf}
-\caption{Higher confidence means higher precision but fewer cells covered.}\end{figure}
-The network alone is weak: $0\%$ of its completed grids satisfy the Sudoku rules. Its confidence is informative though (precision rises from $42\%$ to $87\%$ on medium puzzles as the threshold rises), which is what the
-hint mechanism exploits. A threshold below $0.9$ yields many wrong hints.
 
-\subsection{Effect on the SAT search}
-\begin{table}[htbp]\centering\small
-\begin{tabular}{@{}llccccc@{}}\toprule
-Puzzles & Mode & decisions & conflicts (mean) & conflicts (max) & hints/dropped & time (ms)\\\midrule
-Medium & plain & 0.22 & 0.083 & 2 & -- & 23.5\\
- & guided & 0.12 & 0.033 & 1 & -- & 27.5\\
- & hints & 0.08 & 0.033 & 1 & 4.2 / 0.7 & 26.0\\
- & both & 0.03 & 0.033 & 1 & 4.2 / 0.7 & 23.6\\\midrule
-Hard & plain & 39.7 & 22.5 & 158 & -- & 37.5\\
- & guided & 31.7 & 20.9 & 123 & -- & 32.4\\
- & hints & 38.9 & 22.4 & 126 & 0.6 / 0.2 & 29.9\\
- & both & 30.0 & 20.9 & \textbf{107} & 0.6 / 0.2 & 32.4\\\bottomrule
-\end{tabular}
-\caption{Mean over $60$ puzzles per set. \emph{All} modes solved $100\%$ of puzzles correctly.}
-\end{table}
-\textbf{Findings.} (i) Correctness is $100\%$ in every mode, even though the network's own grids are never valid: the solver is the authority. (ii) On hard puzzles guidance reduces
-mean decisions by $24\%$ ($39.7\to30.0$), the maximum conflicts from $158$ to $107$ and the mean conflicts by $7\%$; the effect on the mean conflict count is small and, with $60$ puzzles, not statistically conclusive.
-(iii) The repair loop is exercised: on the medium set $0.73$ hints per puzzle were dropped after an UNSAT core, and on hard puzzles with $\tau=0.5$ about $9$ of $10$ hints are removed by repair, yet
-the solver still ends on the correct solution. (iv) Lowering $\tau$ did not reduce conflicts further (mean conflicts $22.0$ at $\tau=0.5$, $23.0$ at $0.7$, $22.4$ at $0.9$), so cautious hints ($\tau=0.9$) are enough.
-(v) In wall-clock time the differences are within noise, because CNF construction ($\approx20$\,ms) and the network call dominate for such small instances. The honest conclusion is that on $9\times9$ Sudoku
-the CDCL solver is already so strong that a small MLP can help only marginally; the value of the design is the \emph{verified} neural--symbolic interface, which would matter more for larger or harder instances.
+\textbf{Findings.} The number of message-passing steps matters most. With labels available, the fuzzy term gave no measurable gain.
+Without any labels, the rules alone still teach the network a lot: \L ukasiewicz reaches 73.6\% against 77.6\% for supervised training.
+The best value of each factor was combined (hidden 32, $T=18$, rate 0.008, cross-entropy) and trained for 6{,}000 iterations (70
+minutes): 80.7\% blank accuracy and 57.3\% solved on validation. This combination was not itself searched, and the differences of
+under one point in the table are probably seed-to-seed noise (not measured). Running the trained network for $T=48$ steps improved this to
+82.4\% and 64.0\%, so $T=48$ is used.
 
-\subsection{Explaining unsatisfied conditions}
-Running \texttt{python main.py solve-board FILE --explain} shows why the search sometimes cannot move forward. The CDCL solver
-exposes a hook at every \emph{conflict}, i.e.\ whenever some clause (a Sudoku rule) is violated under the current partial assignment. The module
-\texttt{sudoku\_ns/explain.py} translates it into Sudoku language: (i) the \textbf{unsatisfied condition}, e.g.\ ``cell r8c2 has no candidate digit left'', ``digit 4 has no place left in column 9'' or
-``digit 5 would appear twice in the anti-diagonal''; (ii) the \textbf{chain of forced consequences} from the guesses to the conflict, each step with its reason (``r4c3 $\neq$ 3 because r7c3 = 3 is in column 3'');
-(iii) the \textbf{learned rule} (the guesses that cannot all be true together) and the \textbf{backjump}. If a puzzle is solved by pure deduction (no conflict), the tool shows a ``what if'' wrong guess and the rule it violates, e.g.\ \emph{``What if r1c7 = 4? Then cell r1c8 would have to hold two digits: 1 and 9 are each forced into r1c8 because it is the only place left for them in box 3.''}
-For a random minimal puzzle the first conflict is typically caused by a chain of $50$+ forced steps ending in a cell with no candidates, which illustrates why plain deduction is not enough for hard puzzles and conflict learning pays off.
+For the solver (170 hard validation puzzles), mean conflicts changed little with VSIDS decay (14.4--14.8 over 0.8--0.99) or restart
+interval (14.4--16.3 over 8--256). The hint threshold mattered: 17.9, 14.5, 13.2, \textbf{12.4}, 13.6 conflicts for
+$\tau=0.5, 0.7, 0.9, 0.99, 0.999$. The guidance scale $s$ gave 11.6, 11.5, \textbf{11.2}, 11.4 for $s=0.1,1,10,100$.
+Chosen: decay 0.8, restart interval 256, $\tau=0.99$, $s=10$.
 
-\subsection{Why not neural only?}
-The network's completed grids satisfy all Sudoku rules for $0\%$ of puzzles, with $42\%$/$28\%$ blank-cell accuracy (medium/hard). Learned constraint satisfaction is approximate; SAT guarantees correctness.
+\section{Results on test puzzles}
+\subsection{Neural module}
+The baseline is my earlier fully connected network (MLP). The comparison is \textbf{not like for like}: the MLP was trained on only
+1{,}200 base puzzles (19{,}200 with symmetries, 22--34 clues) against 20{,}000 for the graph network, so the gap reflects both data
+and architecture.
 
-\subsection{Solver benchmarks and ablations}\label{sec:solver}
-\begin{table}[htbp]\centering\small
+\begin{table}[ht]\centering\small
 \begin{tabular}{@{}lcccc@{}}\toprule
-Mean conflicts (CDCL) / nodes (CSP) & easy (36) & medium (30) & minimal & hardest of 60\\\midrule
-CDCL (VSIDS + restarts) & 0.0 & 0.0 & 13.2 & 107\\
-CDCL without VSIDS & 0.0 & 0.2 & 63.2 & 173\\
-CDCL without restarts & 0.0 & 0.0 & 13.2 & 106\\
-CSP backtracking (MRV) & 45.0 & 61.4 & 7763 & 15598\\\bottomrule
+ & \multicolumn{2}{c}{Hard} & \multicolumn{2}{c}{Medium}\\
+ & MLP & GNN & MLP & GNN\\\midrule
+Blank cells correct (\%) & 27.9 & 64.7 & 43.7 & 99.6\\
+Grid fully solved by network (\%) & 0.0 & 16.3 & 0.0 & 98.8\\
+Precision at confidence $\ge0.99$ (\%) & 82.7 & 98.4 & 90.2 & 99.8\\
+Blank cells with confidence $\ge0.99$ (\%) & 0.8 & 23.4 & 8.1 & 99.4\\\bottomrule
 \end{tabular}
-\caption{Search effort on diagonal puzzles (40 random puzzles per class; ``hardest'' is the most conflict-heavy of 60 random minimal puzzles).}
+\caption{Quality of the proposals on the test sets. Parameters: MLP 2{,}333{,}913, GNN 14{,}849.}
 \end{table}
-\begin{figure}[htbp]\centering\includegraphics[width=0.7\linewidth]{figures/solver_bench.pdf}
-\caption{Mean wall-clock time (log scale). CDCL times include building the CNF ($\approx20$\,ms).}\end{figure}
-(i) CDCL needs orders of magnitude less search than CSP backtracking ($13$ conflicts vs.\ $7{,}763$ nodes on minimal puzzles; $107$ vs.\ $15{,}598$ on the hardest one).
-(ii) VSIDS matters on hard puzzles ($13.2$ vs.\ $63.2$ conflicts); restarts make no difference at this size. (iii) The redundant ``digit occurs at least once in each unit'' clauses reduce mean conflicts from $149.6$ to $15.0$ on minimal puzzles.
-(iv) In wall-clock time the pure-Python CDCL ($\approx20$\,ms, dominated by clause construction) is slower than the bit-mask CSP solver on easy puzzles ($<1$\,ms), but faster on minimal ($31$ vs.\ $42$\,ms) and hardest ($59$ vs.\ $76$\,ms) ones.
 
-\section{Conclusions}
-I built a Diagonal Sudoku solver in which a neural network proposes and a CDCL SAT solver verifies, repairs and completes. Unsat cores provide the interface: they identify which of the network's
-confident guesses are mutually inconsistent with the rules, so wrong guesses are removed rather than trusted. The full pipeline is $100\%$ correct on all tested puzzles even though the network by itself never outputs a valid grid.
-The neural guidance gave a measurable but modest search reduction (worst case $158\to107$ conflicts), reported here with its limits.
+\begin{figure}[ht]\centering\includegraphics[width=0.72\linewidth]{figures/gnn_steps.pdf}
+\caption{Effect of the number of message-passing steps at test time (trained with 18).}\end{figure}
 
-\textbf{Limitations.} Small MLP and synthetic training puzzles; no statistical significance testing; CNF construction dominates run-time in pure Python; the neural model was trained for diagonal puzzles, so on classic puzzles
-(\texttt{--variant standard}) its proposals are less informative (still correct, as the solver decides). \textbf{Future work:} a graph or attention network over cells/units, training with SAT-derived signals
-(e.g.\ predicting learned-clause activity), larger grids (e.g.\ $16\times16$), and a MaxSAT-style weighting of hints instead of dropping them.
+On 300 \emph{classic} Sudoku puzzles, never seen in training, the same weights fill 97.8\% of blank cells correctly and solve 92.7\%
+of grids (a mix of clue counts like the full test set). On hard puzzles the network alone fails five times out of six, which is why a
+symbolic solver is needed.
 
-\section{How to Run}
+\subsection{Effect on the search}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Mode (393 hard puzzles) & decisions & conflicts & max & no conflict (\%) & reduction vs plain [95\% CI], $p$\\\midrule
+plain CDCL & 28.2 & 15.7 & 85 & 7.6 & --\\
+MLP guided & 24.2 & 15.1 & 121 & 8.4 & 0.7 [$-1.0$, 2.2], 0.11\\
+MLP hints & 27.9 & 15.7 & 85 & 7.9 & 0.0 [$-0.4$, 0.4], 0.87\\
+MLP both & 24.1 & 15.2 & 121 & 8.4 & 0.6 [$-1.1$, 2.1], 0.15\\
+GNN guided & 23.6 & 12.8 & 124 & 26.0 & 2.9 [1.2, 4.7], $2\times10^{-5}$\\
+GNN hints & 24.2 & 14.4 & 86 & 17.0 & 1.3 [0.4, 2.3], $4\times10^{-5}$\\
+GNN both & \textbf{21.2} & \textbf{12.6} & 124 & 25.7 & \textbf{3.1} [1.4, 4.9], $4\times10^{-6}$\\\bottomrule
+\end{tabular}
+\caption{Every mode returned the correct solution on every puzzle. Intervals are paired bootstrap; $p$ is the Wilcoxon signed-rank test.}
+\end{table}
+
+The graph network reduces mean conflicts by 20\% and more than triples the share of puzzles solved without any conflict. Two
+qualifications matter. First, guidance can mislead: the worst case rises from 85 to 124 conflicts. Second, it is \textbf{not
+faster}. Solving takes about 24\,ms per puzzle with or without guidance (mostly building the CNF in Python), while the network adds
+38\,ms at $T=48$. On $9\times9$ Sudoku the CDCL solver is already too good for guidance to pay for itself in time.
+
+\subsection{Solver ablations and off-the-shelf solvers}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccc@{\hskip 2em}lc@{}}\toprule
+My solver & conflicts & decisions & ms & Other solver & ms\\\midrule
+CDCL, extended encoding & 16.3 & 29.3 & 21 & MiniSat 2.2 (PySAT) & 3.8\\
+no VSIDS (random order) & 44.2 & 120.7 & 30 & Glucose 4 (PySAT) & 3.9\\
+no restarts & 16.3 & 29.3 & 20 & Backtracking CSP, MRV$^\ast$ & 48\\
+DPLL (no learning) & 728.9 & 736.5 & 240 & Z3, integers + \texttt{Distinct} & 490\\
+minimal encoding (no $A_3$) & 222.4 & 346.4 & 99 & &\\
+sequential counter & 15.9 & 28.0 & 35 & &\\\bottomrule
+\end{tabular}
+\caption{Means over 150 hard puzzles. $^\ast$My own baseline; it visits 10{,}457 search nodes on average.}
+\end{table}
+
+The DPLL run uses neither learning nor VSIDS, so learning is isolated by comparing it with the ``no VSIDS'' row: 16 times fewer
+conflicts. The redundant axiom $A_3$ comes next (14 times fewer), then VSIDS (2.7 times). Turning restarts off changes nothing at
+the chosen interval of 256 (shorter intervals were worse, Section~4). The industrial SAT solvers are about five times faster than mine. The Z3 integer model is
+the most natural to write but the slowest here, probably because it is not given the propositional encoding. For 100 hard puzzles,
+every uniqueness proof was accepted by the independent checker (on average 28 learned clauses, at most 106; 65\,ms).
+
+\subsection{Diagnosis of wrong clues}
+One or two clues were replaced by a wrong digit that does not visibly clash with any other clue. Cases where the puzzle stayed
+consistent cannot be detected and are excluded (8 of 320).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ & & truth & \multicolumn{4}{c}{true diagnosis ranked first (\%)} & original grid\\
+Clues (about), wrong & cases & listed (\%) & cardinality & unique & neural & full & recovered (\%)\\\midrule
+30, one & 75 & 100 & 94.7 & 96.0 & 90.7 & 92.0 & 88.0\\
+36, one & 78 & 100 & 96.2 & 98.7 & 97.4 & 97.4 & 93.6\\
+30, two & 79 & 86.1 & 62.0 & 60.8 & 55.7 & 59.5 & 57.0\\
+36, two & 80 & 93.8 & 83.8 & 86.3 & 90.0 & 90.0 & 85.0\\\bottomrule
+\end{tabular}
+\caption{Diagnosis (GNN scores). ``Recovered'' is for the first diagnosis under the full ranking.}
+\end{table}
+
+With one wrong clue the truth is always listed. With two it can be missing: if removing just one of the two wrong clues
+already restores consistency, the true pair is not minimal and therefore is not a diagnosis. \textbf{The neural score does
+not help reliably}: it is better than the purely logical ``unique'' ranking in one setting (36 clues, two wrong: 90.0 vs 86.3, a
+difference of three cases) and worse in the other three. Logic does most of the work here. Diagnosis is also the slowest part: about
+770--920 SAT calls and 7--13\,s per puzzle in the experiments, but it varies widely between puzzles.
+
+\textbf{Example} (\texttt{examples/inputs/noisy\_diagonal.txt}): one clue was mistyped. The tool finds 70 conflict sets and exactly
+one diagnosis with at most two clues, ``r8c1 = 5 (should be 3)'', after which the puzzle has a unique solution. This took 1{,}764
+SAT calls (about 75\,s).
+
+\section{Limitations and conclusions}
+\textbf{Limitations.} (1) Guidance reduces search but not running time. (2) The baseline network had far less training data.
+(3) Parameters were searched one factor at a time with one training seed; the final combination was not searched jointly.
+(4) Data are synthetic. (5) Diagnosis is limited to two wrong clues and is slow, and its conflict sets can be large (18 clues
+in the example run), so they are poor explanations for a person. (6) Only $9\times9$ grids were tested.
+
+\textbf{Conclusions.} Writing the rules once as logic served four purposes: grounding them gave the solver's input, their clause
+structure gave the network its graph, their fuzzy evaluation gave a label-free loss, and their unsatisfiable cores gave both the
+check on the network and the diagnosis of bad input. A network with 14{,}849 weights solves most medium puzzles but only one hard
+puzzle in six, so it is useful as a proposer and unsafe as a solver. The measured benefit of combining the two is a modest,
+statistically clear reduction in search, with correctness guaranteed by the symbolic side. Next steps would be a diagnosis that
+reuses learned clauses across calls, and larger grids, where search is expensive enough for guidance to save time.
+
+\noindent\begin{minipage}{\textwidth}
+\section*{Running the project}
+\addcontentsline{toc}{section}{Running the project}
 \begin{lstlisting}[language=bash]
 pip install -r requirements.txt
-python main.py                          # solves examples/inputs/standard_classic.txt
-python main.py solve-board my_board.txt # board = [[6,_,_,...],...] with _ = blank
-python main.py --variant diagonal solve-board my_board.txt
-python main.py solve-board f.txt --explain     # show unsatisfied conditions (conflicts) and why
-python main.py random --clues 30        # random puzzle (printed in the input format) and solution
-python main.py solve-board f.txt --mode plain   # plain | guided | hints | both
-python main.py train                    # retrain the neural module
-python experiments/run_experiments.py   # reproduce all tables and figures
+python main.py solve-board FILE --explain --certify    # also: main.py, random, export-cnf
+python main.py diagnose examples/inputs/noisy_diagonal.txt
+python -m pytest -q
+python experiments/make_data.py                        # then reproduce all numbers:
+python experiments/tune.py neural   # then: tune.py final, tune.py solver, run_experiments.py
 \end{lstlisting}
+\end{minipage}
 
-\section{Individual Contributions}
-Shikhar (MT2025114): design and implementation of the symbolic engine (CNF encoding, CDCL solver), the neural module and neural--symbolic interface, the experiments, and this report.
-
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{palm} R. Palm, U. Paquet, O. Winther. Recurrent relational networks. \emph{NeurIPS}, 2018.
+\bibitem{xu} J. Xu, Z. Zhang, T. Friedman, Y. Liang, G. Van den Broeck. A semantic loss function for deep learning with symbolic knowledge. \emph{ICML}, 2018.
+\bibitem{reiter} R. Reiter. A theory of diagnosis from first principles. \emph{Artificial Intelligence} 32(1), 1987.
+\bibitem{sinz} C. Sinz. Towards an optimal CNF encoding of Boolean cardinality constraints. \emph{CP}, 2005.
+\bibitem{chaff} M. Moskewicz, C. Madigan, Y. Zhao, L. Zhang, S. Malik. Chaff: engineering an efficient SAT solver. \emph{DAC}, 2001.
+\bibitem{minisat} N. E\'en, N. S\"orensson. An extensible SAT-solver. \emph{SAT}, 2003.
+\bibitem{goldberg} E. Goldberg, Y. Novikov. Verification of proofs of unsatisfiability for CNF formulas. \emph{DATE}, 2003.
+\end{thebibliography}
 \end{document}

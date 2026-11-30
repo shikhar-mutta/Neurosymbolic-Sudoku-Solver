@@ -1,6 +1,8 @@
 numpy
-scikit-learn
 scipy
-
+scikit-learn
+torch
 matplotlib
 pytest
+python-sat
+z3-solver

@@ -36,15 +36,15 @@ class Result:
     hint_cells: list[int] = field(default_factory=list)
 
 
-def _solve_core(grid, P, mode, hint_conf, check_unique):
+def _solve_core(grid, P, mode, hint_conf, check_unique, scale: float = 1.0, **solver_kw):
     t0 = time.time()
-    s = build_solver(True)
+    s = build_solver(True, **solver_kw)
     pu = puzzle_units(grid)                    # bit-mask pass over the givens
     if pu is None:                             # duplicate digit in a unit: UNSAT without search
         return Result(None, None, mode, 0, 0, 0, 0, 0, time.time() - t0)
     for l in pu:
         s.add_clause([l])
-    givens =[var(i // 9, i % 9, d) for i, d in enumerate(grid) if d]
+    givens = [var(i // 9, i % 9, d) for i, d in enumerate(grid) if d]
     blanks = [i for i in range(81) if not grid[i]]
     if mode in ("guided", "both") and P is not None:
         ph, act = {}, {}
@@ -53,7 +53,7 @@ def _solve_core(grid, P, mode, hint_conf, check_unique):
             for d in range(9):
                 v = var(i // 9, i % 9, d + 1)
                 ph[v] = 1 if d == top else -1
-                act[v] = float(P[i, d])
+                act[v] = scale * float(P[i, d])
         s.set_guidance(ph, act)
     hints: list[tuple[int, int]] = []          # (cell, digit) sorted by confidence
     if mode in ("hints", "both") and P is not None:
@@ -82,10 +82,11 @@ def _solve_core(grid, P, mode, hint_conf, check_unique):
 
 
 class NeuroSymbolicSolver:
-    def __init__(self, guide=None, hint_conf: float = 0.9):
+    def __init__(self, guide=None, hint_conf: float = 0.9, scale: float = 1.0):
         self.guide = guide
+        self.scale = scale
         self.hint_conf = hint_conf
 
     def solve(self, grid, mode: str = "both", check_unique: bool = False) -> Result:
         P = self.guide.predict(grid) if (self.guide is not None and mode != "plain") else None
-        return _solve_core(list(grid), P, mode if P is not None else "plain", self.hint_conf, check_unique)
+        return _solve_core(list(grid), P, mode if P is not None else "plain", self.hint_conf, check_unique, self.scale)
