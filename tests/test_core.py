@@ -7,7 +7,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from sudoku_ns import encoding as E, generator as G
 from sudoku_ns.csp import CSPSolver
-from sudoku_ns.neurosym import NeuroSymbolicSolver
 from sudoku_ns.sat import CDCLSolver
 
 

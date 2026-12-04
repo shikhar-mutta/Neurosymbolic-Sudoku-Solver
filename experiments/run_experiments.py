@@ -20,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 
-from sudoku_ns import encoding as E, generator as G, gnn, proof
+from sudoku_ns import encoding as E, gnn, proof
 from sudoku_ns.csp import CSPSolver
 from sudoku_ns.diagnose import RANKINGS, Diagnoser, neural_scores, rank
 from sudoku_ns.neural import NeuralGuide

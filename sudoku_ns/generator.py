@@ -51,17 +51,6 @@ def symmetry_transform(grid, rng: random.Random) -> list[int]:
     return g
 
 
-def grid_to_str(grid) -> str:
-    return "".join(str(d) if d else "_" for d in grid)
-
-
-def str_to_grid(s: str) -> list[int]:
-    s = "".join(ch for ch in s if ch in "0123456789._")      # blank = _  (also . or 0)
-    if len(s) != 81:
-        raise ValueError("a puzzle string needs exactly 81 cells")
-    return [0 if ch in "._0" else int(ch) for ch in s]
-
-
 def pretty(grid) -> str:
     lines = []
     for r in range(9):

@@ -95,7 +95,6 @@ def final(iters=6000):
 
 
 def solver():
-    from sudoku_ns import encoding as E
     from sudoku_ns.neurosym import _solve_core
     d = data()
     x, y = d["val_x"], d["val_y"]

@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import heapq
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 def luby(i: int) -> int:
@@ -39,9 +39,6 @@ class Stats:
     propagations: int = 0
     restarts: int = 0
     learned: int = 0
-
-    def as_dict(self):
-        return dict(self.__dict__)
 
 
 class CDCLSolver:

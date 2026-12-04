@@ -17,8 +17,6 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass, field
 
-import numpy as np
-
 from .encoding import build_solver, decode, model_to_grid, puzzle_units, var
 
 
