@@ -135,6 +135,21 @@ def solve_grid(grid, solver: CDCLSolver | None = None, check_unique: bool = Fals
     return sol, uniq, s
 
 
+def count_solutions(grid, limit: int = 100) -> int:
+    """Number of solutions, counted up to ``limit``: block each one found and solve again."""
+    s = build_solver(True)
+    ass = givens_to_assumptions(grid)
+    n = 0
+    while n < limit and s.solve(ass):
+        n += 1
+        s.add_clause([-v for v in range(1, 730) if s.model[v] == 1])
+    return n
+
+
+def solutions_text(n: int, limit: int = 100) -> str:
+    return f"{limit} or more" if n >= limit else str(n)
+
+
 def is_valid_solution(grid) -> bool:
     if len(grid) != 81 or any(d < 1 or d > 9 for d in grid):
         return False

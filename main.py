@@ -46,6 +46,9 @@ def solve_and_report(grid, mode, variant, truth=None, explain=False, certify=Fal
     best = tuned_parameters()
     ns = NeuroSymbolicSolver(guide, best.get("tau", 0.9), best.get("scale", 1.0))
     res = ns.solve(grid, mode, check_unique=True)
+    from sudoku_ns import encoding as E
+    count = E.solutions_text(E.count_solutions(grid))
+    print(f"\nnumber of solutions: {count}")
     if res.solution is None:
         print(f"\nUNSAT: the givens contradict the {variant} Sudoku rules"
               + (" (try --variant standard)" if variant == "diagonal" else "")

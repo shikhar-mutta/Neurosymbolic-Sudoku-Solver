@@ -5,7 +5,7 @@ import textwrap
 
 from .csp import UNITS
 from .diagnose import Diagnoser
-from .encoding import decode, solve_grid
+from .encoding import count_solutions, decode, solutions_text, solve_grid
 from .explain import _NAMES, _common_units, cell, describe_reason, describe_violation, lit_text
 from .generator import pretty
 from .neurosym import _solve_core
@@ -91,15 +91,16 @@ def validate(grid) -> bool:
         _not_solvable()
         return False
     print(f"  Check 1, repeated digit in a {_rule_places()}: none")
-    solution, unique, _ = solve_grid(grid, check_unique=True)
+    solution, _, _ = solve_grid(grid)
     if solution is None:
         print("  Check 2, can all clauses be satisfied together: NO")
         _not_solvable()
         explain_unsolvable(grid)
         return False
     print("  Check 2, can all clauses be satisfied together: YES")
+    n = count_solutions(grid)
     print(f"\nRESULT: this board is SOLVABLE as a {_variant()} Sudoku"
-          + (" (exactly one solution)." if unique else " (more than one solution)."))
+          + f" (number of solutions: {solutions_text(n)}).")
     return True
 
 
