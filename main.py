@@ -2,6 +2,7 @@
 """Neurosymbolic Diagonal Sudoku solver (text input only).
 
   python main.py                           # solve examples/inputs/standard_classic.txt (rules from its "# variant:" line)
+  python main.py demo [FILE]               # check validity, neurosymbolic solve: check, first conflict, backtrack (--brute: no network)
   python main.py solve-board FILE          # FILE in the format  board = [[6,_,_,...], ...]  (_ = blank)
   python main.py random [--clues 30]       # random puzzle (printed in the input format) and its solution
   python main.py diagnose FILE             # the clues contradict each other: which ones are wrong?
@@ -134,6 +135,8 @@ def main():
     for name in ("diagnose", "export-cnf"):
         sub.add_parser(name).add_argument("file")
     sub.add_parser("train")
+    m = sub.add_parser("demo"); m.add_argument("file", nargs="?", default=DEFAULT_INPUT)
+    m.add_argument("--brute", action="store_true", help="box-by-box backtracking without the network")
     a = ap.parse_args()
     if a.cmd is None:
         a.cmd, a.file, a.mode, a.explain, a.certify = "solve-board", DEFAULT_INPUT, "both", False, False
@@ -163,6 +166,14 @@ def main():
         print(to_dimacs(clauses, comment=f"{a.variant} sudoku, var = 81r+9c+d"), end="")
         return
     print(f"Input ({a.variant} rules):"); print(G.pretty(grid))
+    if a.cmd == "demo":
+        from sudoku_ns.trace import run, run_neurosymbolic
+        if a.brute:
+            run(grid)
+        else:
+            best = tuned_parameters()
+            run_neurosymbolic(grid, load_guide(), best.get("tau", 0.9), best.get("scale", 1.0))
+        return
     if a.cmd == "diagnose":
         diagnose_and_report(grid, a.variant)
     else:

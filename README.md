@@ -14,6 +14,7 @@ pip install -r requirements.txt
 
 ```bash
 python main.py                                             # solve the default example
+python main.py demo                                        # default file, neurosymbolic: check, first conflict, backtrack, solution (--brute: no network)
 python main.py solve-board FILE --explain --certify        # explain conflicts, verify uniqueness proof
 python main.py random --clues 28
 python main.py diagnose examples/inputs/noisy_diagonal.txt # which clue is wrong?

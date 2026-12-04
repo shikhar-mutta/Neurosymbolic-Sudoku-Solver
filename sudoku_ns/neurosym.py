@@ -36,7 +36,8 @@ class Result:
     hint_cells: list[int] = field(default_factory=list)
 
 
-def _solve_core(grid, P, mode, hint_conf, check_unique, scale: float = 1.0, **solver_kw):
+def _solve_core(grid, P, mode, hint_conf, check_unique, scale: float = 1.0, tracer=None,
+                **solver_kw):
     t0 = time.time()
     s = build_solver(True, **solver_kw)
     pu = puzzle_units(grid)                    # bit-mask pass over the givens
@@ -45,6 +46,10 @@ def _solve_core(grid, P, mode, hint_conf, check_unique, scale: float = 1.0, **so
     for l in pu:
         s.add_clause([l])
     givens = [var(i // 9, i % 9, d) for i, d in enumerate(grid) if d]
+    if tracer is not None:                     # givens become facts, so only real choices are assumptions
+        for v in givens:
+            s.add_clause([v])
+        givens, s.hook = [], tracer
     blanks = [i for i in range(81) if not grid[i]]
     if mode in ("guided", "both") and P is not None:
         ph, act = {}, {}
@@ -78,6 +83,8 @@ def _solve_core(grid, P, mode, hint_conf, check_unique, scale: float = 1.0, **so
         if len(kept) == len(hints):            # no hint in the core: givens themselves contradict
             return Result(None, None, mode, s.stats.decisions, s.stats.conflicts, rounds,
                           n_hints, n_hints - len(hints), time.time() - t0)
+        if tracer is not None:
+            tracer.on_hint_rejected([h for h in hints if h[0] in bad], s.core)
         hints = kept
 
 
